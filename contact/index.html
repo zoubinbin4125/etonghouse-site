@@ -16,7 +16,9 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0F172A">
+<link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/styles.css">
 </head>
 <body>
@@ -24,7 +26,7 @@
 <div class="announce"><a href="../free-kit/">Free sample workbook: see how we structure modular quote audits →</a></div>
 <header class="site-header">
   <div class="wrap nav">
-    <a class="brand" href="../"><svg class="mark" width="34" height="34" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#F59E0B"/><rect x="3" y="3" width="58" height="58" rx="12" fill="#0F172A"/><rect x="13.5" y="13.5" width="9" height="9" rx="1.6" fill="#FBBF24"/><rect x="13.5" y="27.5" width="9" height="9" rx="1.6" fill="#F59E0B"/><rect x="13.5" y="41.5" width="9" height="9" rx="1.6" fill="#D97706"/><rect x="24.5" y="13.5" width="26" height="9" rx="1.6" fill="#FBBF24"/><rect x="24.5" y="27.5" width="19.5" height="9" rx="1.6" fill="#F59E0B"/><rect x="24.5" y="41.5" width="26" height="9" rx="1.6" fill="#D97706"/></svg><span>ETONG HOUSE LLC<small>Custom digital tools</small></span></a>
+    <a class="brand" href="../"><img class="mark" src="../assets/etong-mark.svg" width="36" height="36" alt=""><span>ETONG HOUSE LLC<small>Custom digital tools</small></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav aria-label="Main">
       <ul class="nav-links" id="nav-links">
@@ -56,9 +58,10 @@
       </div>
       <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
       <div class="actions" style="margin-top:8px">
-        <a class="btn btn-amber" href="mailto:info@etonghouse.com?subject=Custom%20cost%20and%20quote%20tools%20inquiry&body=Company%3A%0ARole%3A%0AModels%20%2F%20scope%3A%0ADesired%20tier%20(A%20%2F%20B%20%2F%20C%20%2F%20not%20sure)%3A%0AHow%20we%20prepare%20quotes%20today%3A%0A">Open a pre-filled project inquiry</a>
+        <a class="btn btn-amber" id="mailto-inquiry" href="mailto:info@etonghouse.com?subject=Custom%20cost%20and%20quote%20tools%20inquiry&amp;body=Company%3A%0ARole%3A%0AModels%20%26%20scope%20(e.g.%2C%20number%20of%20models%20%2F%20main%20quoting%20bottleneck)%3A%0ADesired%20tier%20(A%20%2F%20B%20%2F%20C%20%2F%20not%20sure)%3A%0AHow%20we%20prepare%20quotes%20today%3A%0A">Open a pre-filled project inquiry</a>
       </div>
-      <p class="note" style="margin-top:16px">We work remotely and asynchronously in English. Replies and deliverables are written instructions, files and short screencasts. We reply with a fixed scope and price before any work starts.</p>
+      <p class="note" style="margin-top:16px">We work asynchronously in English via email and written scope confirmations—no sales calls required.</p>
+      <p class="note">We work remotely and asynchronously in English. Replies and deliverables are written instructions, files and short screencasts. We reply with a fixed scope and price before any work starts.</p>
       <p class="note">ETONG HOUSE LLC · Austin, TX</p>
     </div>
     <div class="card">
@@ -66,7 +69,7 @@
       <ol class="steps">
         <li><strong>Company</strong> — your business name and website, if any.</li>
         <li><strong>Role</strong> — dealer, builder, installation coordinator, campground or glamping developer, or other.</li>
-        <li><strong>Models / scope</strong> — the models you sell or build, and how you prepare quotes today.</li>
+        <li><strong>Models &amp; scope</strong> — the models you sell or build, and how you prepare quotes today.</li>
         <li><strong>Desired tier</strong> — A (branded workbook), B (workbook + web calculator + buyer prep pack), C (multi-model toolkit), or not sure yet.</li>
       </ol>
       <pre class="template" id="inquiry-template">To: info@etonghouse.com
@@ -74,7 +77,7 @@ Subject: Custom cost and quote tools inquiry
 
 Company:
 Role:
-Models / scope:
+Models &amp; scope (e.g., number of models / main quoting bottleneck):
 Desired tier (A / B / C / not sure):
 How we prepare quotes today:</pre>
       <div class="template-actions">
@@ -93,14 +96,32 @@ How we prepare quotes today:</pre>
       a.value=text;
       document.body.appendChild(a);
       a.select();
-      try{document.execCommand('copy');onOk();}catch(e){onFail();}
+      var ok=false;
+      try{ok=document.execCommand('copy')===true;}catch(e){ok=false;}
       document.body.removeChild(a);
+      if(ok){onOk();}else{onFail();}
     }
     if(navigator.clipboard&&navigator.clipboard.writeText){
       navigator.clipboard.writeText(text).then(onOk,fallback);
     }else{
       fallback();
     }
+  }
+  function inquiryBody(tier){
+    var desired=tier?tier:'(A / B / C / not sure)';
+    return 'Company:\nRole:\nModels & scope (e.g., number of models / main quoting bottleneck):\nDesired tier: '+desired+'\nHow we prepare quotes today:\n';
+  }
+  function inquiryTemplate(tier){
+    return 'To: info@etonghouse.com\nSubject: Custom cost and quote tools inquiry\n\n'+inquiryBody(tier);
+  }
+  var params=new URLSearchParams(window.location.search);
+  var rawTier=params.get('tier');
+  var tier=(rawTier==='A'||rawTier==='B'||rawTier==='C')?rawTier:'';
+  var template=document.getElementById('inquiry-template');
+  var mailto=document.getElementById('mailto-inquiry');
+  if(tier&&template){template.textContent=inquiryTemplate(tier);}
+  if(tier&&mailto){
+    mailto.setAttribute('href','mailto:info@etonghouse.com?subject='+encodeURIComponent('Custom cost and quote tools inquiry')+'&body='+encodeURIComponent(inquiryBody(tier)));
   }
   var emailBtn=document.getElementById('copy-email'),emailStatus=document.getElementById('copy-status');
   if(emailBtn){
@@ -109,7 +130,7 @@ How we prepare quotes today:</pre>
       copyText(t,function(){emailStatus.textContent='Copied: '+t;},function(){emailStatus.textContent=t;});
     });
   }
-  var templateBtn=document.getElementById('copy-template'),templateStatus=document.getElementById('copy-template-status'),template=document.getElementById('inquiry-template');
+  var templateBtn=document.getElementById('copy-template'),templateStatus=document.getElementById('copy-template-status');
   if(templateBtn&&template){
     templateBtn.addEventListener('click',function(){
       copyText(template.textContent,function(){
