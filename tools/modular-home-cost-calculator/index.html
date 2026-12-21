@@ -560,7 +560,8 @@
   var fromUrl=readUrlValues();
   applyValues(fromUrl.values,true);
   if(fromUrl.usedUrl){
-    presetStatus.textContent=fromUrl.notes.length?fromUrl.notes[0]:'Loaded the shared calculator scenario from this link.';
+    presetStatus.textContent='Loaded the shared calculator scenario from this link.';
+    if(fromUrl.notes.length)alertEl.textContent=fromUrl.notes[0];
   }
 })();
 </script>
