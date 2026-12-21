@@ -157,7 +157,7 @@ pre.template{background:var(--navy);color:#E2E8F0;border-radius:10px;padding:16p
 @media (max-width:900px){
  .hero .wrap{grid-template-columns:1fr;gap:32px;padding-top:48px;padding-bottom:48px}
  .grid-3{grid-template-columns:1fr}
- .grid-2,.proof{grid-template-columns:1fr;gap:28px}
+ .grid-2,.proof,.calc-layout,.field-grid{grid-template-columns:1fr;gap:28px}
  .section{padding:48px 0}
 }
 @media (max-width:760px){
@@ -171,11 +171,54 @@ pre.template{background:var(--navy);color:#E2E8F0;border-radius:10px;padding:16p
  .site-footer .cols{grid-template-columns:1fr}
  .cta-band{padding:26px 20px}
  th,td{padding:10px 6px;font-size:15px}
+ .preset-row .btn{width:100%}
+ .quote-sheet{padding:18px 14px}
+ .quote-sheet::after{font-size:16px;letter-spacing:.04em;padding:8px 10px}
 }
 .table-card,.hero-card .table-card{color:var(--slate)}
 .table-card td,.table-card th{color:var(--slate)}
 .table-card thead th{color:var(--muted)}
 .table-card tr.total td{color:var(--navy)}
+
+/* calculator */
+.preset-row{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px}
+.preset-row .btn{min-height:44px;padding:10px 14px;font-size:14px;white-space:normal}
+.calc-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;margin-top:28px;align-items:start}
+.calc-form h3,.calc-summary h3{margin-bottom:8px}
+.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.field{display:flex;flex-direction:column;gap:6px;font-weight:600;color:var(--navy);font-size:14px}
+.field input[type=number]{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;font-weight:500;color:var(--navy);background:#fff}
+.field input[type=number]:focus{border-color:var(--amber);outline:none;box-shadow:0 0 0 3px rgba(251,191,36,.35)}
+.contingency-field{margin-top:16px}
+.contingency-controls{display:grid;grid-template-columns:1fr 92px;gap:12px;align-items:center}
+.contingency-controls input[type=range]{width:100%;accent-color:var(--amber)}
+.contingency-controls input[type=number]{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font:inherit;color:var(--navy)}
+.summary-list{margin:12px 0 0}
+.summary-list>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.summary-list dt{margin:0;color:var(--slate);font-weight:500}
+.summary-list dd{margin:0;font-variant-numeric:tabular-nums;font-weight:700;color:var(--navy)}
+.summary-list .summary-total{background:var(--surface);margin:0 -8px;padding:12px 8px;border-bottom:none}
+.summary-list .summary-total dt,.summary-list .summary-total dd{color:var(--navy);font-size:18px}
+.stack-wrap{margin-top:18px}
+.stack-label{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.stack-bar{display:flex;height:16px;border-radius:999px;overflow:hidden;background:var(--line)}
+.stack-bar span{display:block;height:100%}
+.stack-units{background:var(--navy)}
+.stack-site{background:var(--blue)}
+.stack-cont{background:var(--amber)}
+.stack-legend{display:flex;flex-wrap:wrap;gap:12px 16px;list-style:none;padding:0;margin:10px 0 0;font-size:13px}
+.stack-legend li{display:flex;align-items:center;gap:6px}
+.swatch{width:10px;height:10px;border-radius:50%;display:inline-block}
+.swatch.units{background:var(--navy)}
+.swatch.site{background:var(--blue)}
+.swatch.cont{background:var(--amber)}
+.calc-disclaimer{margin:16px 0 0}
+.calc-cta{margin-top:28px}
+.quote-sheet{position:relative;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;box-shadow:0 8px 24px rgba(15,23,42,.08);margin-top:20px}
+.quote-sheet::after{content:"DEMO · CUSTOMIZE FOR YOUR BRAND";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-28deg);font-weight:800;letter-spacing:.08em;font-size:clamp(18px,3vw,30px);color:rgba(15,23,42,.28);white-space:nowrap;border:3px solid rgba(180,83,9,.35);padding:10px 16px;pointer-events:none;z-index:2}
+.quote-sheet-head{position:relative;z-index:1}
+.quote-sheet table{position:relative;z-index:1}
+.quote-sheet .calc-disclaimer{position:relative;z-index:1}
 
 /* keyboard focus on light and dark surfaces */
 :focus-visible{outline:3px solid #FBBF24;outline-offset:3px}
