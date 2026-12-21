@@ -16,15 +16,17 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0F172A">
+<link rel="icon" href="../favicon.ico" sizes="any">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../assets/styles.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="announce"><a href="../free-kit/">Free Excel kit: compare modular &amp; space-capsule quotes on the same scope →</a></div>
+<div class="announce"><a href="../free-kit/">Free sample workbook: see how we structure modular quote audits →</a></div>
 <header class="site-header">
   <div class="wrap nav">
-    <a class="brand" href="../"><svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1E293B"/><path d="M14 44V22l10 12 8-10 8 10 10-12v22" fill="none" stroke="#FBBF24" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><rect x="14" y="49" width="36" height="4" rx="2" fill="#B45309"/></svg><span>ETONG HOUSE LLC<small>Custom digital tools</small></span></a>
+    <a class="brand" href="../"><img class="mark" src="../assets/etong-mark.svg" width="36" height="36" alt=""><span>ETONG HOUSE LLC<small>Custom digital tools</small></span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav aria-label="Main">
       <ul class="nav-links" id="nav-links">
@@ -32,7 +34,7 @@
         <li><a href="../free-kit/">Free Excel Kit</a></li>
         <li><a href="../services/">B2B Services</a></li>
         <li><a href="../contact/" aria-current="page">Contact</a></li>
-        <li><a class="cta" href="../free-kit/">Download free kit</a></li>
+        <li><a class="cta" href="../contact/">Request a Quote</a></li>
       </ul>
     </nav>
   </div>
@@ -56,9 +58,10 @@
       </div>
       <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
       <div class="actions" style="margin-top:8px">
-        <a class="btn btn-amber" href="mailto:info@etonghouse.com?subject=Custom%20cost%20and%20quote%20tools%20inquiry&body=Company%3A%0ARole%3A%0AModels%20%2F%20scope%3A%0ADesired%20tier%20(A%20%2F%20B%20%2F%20C%20%2F%20not%20sure)%3A%0AHow%20we%20prepare%20quotes%20today%3A%0A">Open a pre-filled project inquiry</a>
+        <a class="btn btn-amber" id="mailto-inquiry" href="mailto:info@etonghouse.com?subject=Custom%20cost%20and%20quote%20tools%20inquiry&amp;body=Company%3A%0ARole%3A%0AModels%20%26%20scope%20(e.g.%2C%20number%20of%20models%20%2F%20main%20quoting%20bottleneck)%3A%0ADesired%20tier%20(A%20%2F%20B%20%2F%20C%20%2F%20not%20sure)%3A%0AHow%20we%20prepare%20quotes%20today%3A%0A">Open a pre-filled project inquiry</a>
       </div>
-      <p class="note" style="margin-top:16px">We work remotely and asynchronously in English. Replies and deliverables are written instructions, files and short screencasts. We reply with a fixed scope and price before any work starts.</p>
+      <p class="note" style="margin-top:16px">We work asynchronously in English via email and written scope confirmations—no sales calls required.</p>
+      <p class="note">We work remotely and asynchronously in English. Replies and deliverables are written instructions, files and short screencasts. We reply with a fixed scope and price before any work starts.</p>
       <p class="note">ETONG HOUSE LLC · Austin, TX</p>
     </div>
     <div class="card">
@@ -66,22 +69,80 @@
       <ol class="steps">
         <li><strong>Company</strong> — your business name and website, if any.</li>
         <li><strong>Role</strong> — dealer, builder, installation coordinator, campground or glamping developer, or other.</li>
-        <li><strong>Models / scope</strong> — the models you sell or build, and how you prepare quotes today.</li>
+        <li><strong>Models &amp; scope</strong> — the models you sell or build, and how you prepare quotes today.</li>
         <li><strong>Desired tier</strong> — A (branded workbook), B (workbook + web calculator + buyer prep pack), C (multi-model toolkit), or not sure yet.</li>
       </ol>
-      <pre class="template">To: info@etonghouse.com
+      <pre class="template" id="inquiry-template">To: info@etonghouse.com
 Subject: Custom cost and quote tools inquiry
 
 Company:
 Role:
-Models / scope:
+Models &amp; scope (e.g., number of models / main quoting bottleneck):
 Desired tier (A / B / C / not sure):
 How we prepare quotes today:</pre>
+      <div class="template-actions">
+        <button class="btn btn-amber" type="button" id="copy-template">Copy inquiry template</button>
+        <p class="copy-status" id="copy-template-status" role="status" aria-live="polite"></p>
+      </div>
+      <p class="note">If you use webmail, copy the template, paste it into a new message, and send it to info@etonghouse.com.</p>
     </div>
   </div>
 </section>
 <script>
-(function(){var b=document.getElementById('copy-email'),s=document.getElementById('copy-status');if(!b)return;b.addEventListener('click',function(){var t='info@etonghouse.com';function ok(){s.textContent='Copied: '+t;}function fb(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok();}catch(e){s.textContent=t;}document.body.removeChild(a);}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb);}else{fb();}});})();
+(function(){
+  function copyText(text, onOk, onFail){
+    function fallback(){
+      var a=document.createElement('textarea');
+      a.value=text;
+      document.body.appendChild(a);
+      a.select();
+      var ok=false;
+      try{ok=document.execCommand('copy')===true;}catch(e){ok=false;}
+      document.body.removeChild(a);
+      if(ok){onOk();}else{onFail();}
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(onOk,fallback);
+    }else{
+      fallback();
+    }
+  }
+  function inquiryBody(tier){
+    var desired=tier?tier:'(A / B / C / not sure)';
+    return 'Company:\nRole:\nModels & scope (e.g., number of models / main quoting bottleneck):\nDesired tier: '+desired+'\nHow we prepare quotes today:\n';
+  }
+  function inquiryTemplate(tier){
+    return 'To: info@etonghouse.com\nSubject: Custom cost and quote tools inquiry\n\n'+inquiryBody(tier);
+  }
+  var params=new URLSearchParams(window.location.search);
+  var rawTier=params.get('tier');
+  var tier=(rawTier==='A'||rawTier==='B'||rawTier==='C')?rawTier:'';
+  var template=document.getElementById('inquiry-template');
+  var mailto=document.getElementById('mailto-inquiry');
+  if(tier&&template){template.textContent=inquiryTemplate(tier);}
+  if(tier&&mailto){
+    mailto.setAttribute('href','mailto:info@etonghouse.com?subject='+encodeURIComponent('Custom cost and quote tools inquiry')+'&body='+encodeURIComponent(inquiryBody(tier)));
+  }
+  var emailBtn=document.getElementById('copy-email'),emailStatus=document.getElementById('copy-status');
+  if(emailBtn){
+    emailBtn.addEventListener('click',function(){
+      var t='info@etonghouse.com';
+      copyText(t,function(){emailStatus.textContent='Copied: '+t;},function(){emailStatus.textContent=t;});
+    });
+  }
+  var templateBtn=document.getElementById('copy-template'),templateStatus=document.getElementById('copy-template-status');
+  if(templateBtn&&template){
+    templateBtn.addEventListener('click',function(){
+      copyText(template.textContent,function(){
+        templateStatus.textContent='Copied';
+        templateBtn.textContent='Copied';
+        setTimeout(function(){templateBtn.textContent='Copy inquiry template';},2000);
+      },function(){
+        templateStatus.textContent='Copy failed. Select the template and copy it manually.';
+      });
+    });
+  }
+})();
 </script>
 
 </main>
@@ -107,7 +168,7 @@ How we prepare quotes today:</pre>
   </div>
 </footer>
 <script>
-(function(){var b=document.querySelector('.menu-toggle'),n=document.getElementById('nav-links');if(b&&n){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});})();
+(function(){var b=document.querySelector('.menu-toggle'),n=document.getElementById('nav-links');if(!b||!n)return;function setOpen(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}b.addEventListener('click',function(){setOpen(!n.classList.contains('open'));});n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setOpen(false);});});document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});})();
 </script>
 </body>
 </html>
