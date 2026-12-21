@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Modular Home Landed-Cost Calculator | ETONG HOUSE LLC</title>
+<meta name="description" content="Free modular and prefab landed-cost calculator: add unit price, freight, crane, foundation, utilities, install and permits, then see a planning budget with contingency. Illustrative demo, not a quote.">
+<link rel="canonical" href="https://www.etonghouse.com/tools/modular-home-cost-calculator/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ETONG HOUSE LLC">
+<meta property="og:title" content="Free Modular Home Landed-Cost Calculator | ETONG HOUSE LLC">
+<meta property="og:description" content="Estimate modular and prefab landed cost from unit price, transport, crane, site work, hookups and contingency. Free planning demo from ETONG HOUSE LLC. Not a construction quote.">
+<meta property="og:url" content="https://www.etonghouse.com/tools/modular-home-cost-calculator/">
+<meta property="og:image" content="https://www.etonghouse.com/assets/og-share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0F172A">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="announce"><a href="../../free-kit/">Free sample workbook: see how we structure modular quote audits →</a></div>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="../../"><img class="mark" src="../../assets/etong-mark.svg" width="36" height="36" alt=""><span>ETONG HOUSE LLC<small>Custom digital tools</small></span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <nav aria-label="Main">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="../../">Home</a></li>
+        <li><a href="../../free-kit/">Free Excel Kit</a></li>
+        <li><a href="./" aria-current="page">Calculator</a></li>
+        <li><a href="../../services/">B2B Services</a></li>
+        <li><a href="../../contact/">Contact</a></li>
+        <li><a class="cta" href="../../contact/">Request a Quote</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <p class="eyebrow">Free planning tool · Modular &amp; prefab · No login</p>
+    <h1>Modular home landed-cost calculator</h1>
+    <p class="lead">Add the unit price to freight, crane, foundation, hookups, installation and permits. See a planning budget with contingency, per-unit landed cost, and a client-style quote summary you can preview on this page.</p>
+    <p class="note" style="color:#94A3B8;margin-top:12px">Illustrative planning demo. Runs in your browser. No account, email wall, or server calculation.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">Quick-load illustrative presets</p>
+    <h2>Start from a sample, then edit every line</h2>
+    <p>These figures match the free workbook’s illustrative 30 ft space-capsule examples. Vendor A and Vendor B totals are before contingency. The glamping site total includes a 15% reserve.</p>
+    <div class="preset-row" role="group" aria-label="Illustrative presets">
+      <button class="btn btn-outline" type="button" data-preset="vendor-a">Vendor A ($51,000 base → $108,300 ex-contingency)</button>
+      <button class="btn btn-outline" type="button" data-preset="vendor-b">Vendor B ($64,000 base → $105,900 ex-contingency)</button>
+      <button class="btn btn-outline" type="button" data-preset="glamping">30 ft Glamping Site ($124,545 w/ 15% contingency)</button>
+      <button class="btn btn-outline" type="button" id="reset-calc">Reset</button>
+    </div>
+    <p class="note" id="preset-status" role="status" aria-live="polite"></p>
+
+    <div class="calc-layout">
+      <form class="card calc-form" id="calc-form" novalidate>
+        <h3>Your planning inputs</h3>
+        <p class="note">Enter dollars as totals except the unit price, which is per unit. Empty or invalid values are treated as zero after you leave the field.</p>
+        <div class="field-grid">
+          <label class="field">
+            <span>Base Unit Price ($ per unit)</span>
+            <input id="base-price" name="basePrice" type="number" inputmode="decimal" min="0" step="0.01" value="51000">
+          </label>
+          <label class="field">
+            <span>Quantity (units)</span>
+            <input id="quantity" name="quantity" type="number" inputmode="numeric" min="1" step="1" value="1">
+          </label>
+          <label class="field">
+            <span>Transport &amp; Freight ($ total)</span>
+            <input id="transport" name="transport" type="number" inputmode="decimal" min="0" step="0.01" value="10100">
+          </label>
+          <label class="field">
+            <span>Crane &amp; Rigging ($ total)</span>
+            <input id="crane" name="crane" type="number" inputmode="decimal" min="0" step="0.01" value="5600">
+          </label>
+          <label class="field">
+            <span>Foundation / Site Pad ($ total)</span>
+            <input id="foundation" name="foundation" type="number" inputmode="decimal" min="0" step="0.01" value="9900">
+          </label>
+          <label class="field">
+            <span>Utility Hookups ($ total)</span>
+            <input id="utilities" name="utilities" type="number" inputmode="decimal" min="0" step="0.01" value="21400">
+          </label>
+          <label class="field">
+            <span>Installation &amp; Commissioning ($ total)</span>
+            <input id="install" name="install" type="number" inputmode="decimal" min="0" step="0.01" value="2400">
+          </label>
+          <label class="field">
+            <span>Permits &amp; Other Site Costs ($ total)</span>
+            <input id="permits" name="permits" type="number" inputmode="decimal" min="0" step="0.01" value="7900">
+          </label>
+        </div>
+        <div class="field contingency-field">
+          <label for="contingency-range"><span>Contingency Reserve (%)</span></label>
+          <div class="contingency-controls">
+            <input id="contingency-range" type="range" min="0" max="25" step="1" value="15" aria-valuemin="0" aria-valuemax="25">
+            <input id="contingency" name="contingency" type="number" inputmode="decimal" min="0" max="25" step="0.1" value="15" aria-label="Contingency Reserve percent">
+          </div>
+          <p class="note">0%–25%. Default 15%.</p>
+        </div>
+        <p class="note" id="input-alert" role="status" aria-live="polite"></p>
+      </form>
+
+      <aside class="card calc-summary" aria-labelledby="summary-heading">
+        <p class="eyebrow">Real-time summary</p>
+        <h3 id="summary-heading">Landed-cost budget</h3>
+        <dl class="summary-list">
+          <div><dt>Base Units Subtotal</dt><dd id="out-base">$0</dd></div>
+          <div><dt>Site &amp; Logistics Subtotal</dt><dd id="out-site">$0</dd></div>
+          <div><dt>Subtotal Before Contingency</dt><dd id="out-subtotal">$0</dd></div>
+          <div><dt>Contingency Amount</dt><dd id="out-contingency">$0</dd></div>
+          <div class="summary-total"><dt>Total Landed Budget</dt><dd id="out-total">$0</dd></div>
+          <div class="summary-total"><dt>Per-Unit Landed Cost</dt><dd id="out-per-unit">$0</dd></div>
+        </dl>
+        <div class="stack-wrap">
+          <p class="stack-label">Cost split</p>
+          <div class="stack-bar" id="stack-bar" role="img" aria-label="Cost split of units, site and logistics, and contingency">
+            <span class="stack-units" id="bar-units"></span>
+            <span class="stack-site" id="bar-site"></span>
+            <span class="stack-cont" id="bar-cont"></span>
+          </div>
+          <ul class="stack-legend">
+            <li><span class="swatch units"></span>Units <strong id="pct-units">0%</strong></li>
+            <li><span class="swatch site"></span>Site/Logistics <strong id="pct-site">0%</strong></li>
+            <li><span class="swatch cont"></span>Contingency <strong id="pct-cont">0%</strong></li>
+          </ul>
+        </div>
+        <p class="note calc-disclaimer">Illustrative planning demo based on your inputs. Not an engineering, transport, or construction quote.</p>
+        <div class="actions">
+          <button class="btn btn-amber" type="button" id="preview-quote" aria-expanded="false" aria-controls="quote-preview">Preview Quote Summary (DEMO)</button>
+        </div>
+      </aside>
+    </div>
+
+    <div class="cta-band calc-cta" id="cta-after-result">
+      <div>
+        <h2>Want this calculator on your own dealership website?</h2>
+        <p>We build branded web calculators and quote summaries around your exact models, supplier rates, and quoting rules. Custom Tier B web calculators start at $1,500 (50/50 Bank of America ACH/wire, pure digital delivery, no consulting calls).</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-amber" href="../../contact/?tier=B">Customize for Your Website (Tier B)</a>
+        <a class="btn btn-ghost-light" href="../../services/">Compare all packages</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section band" id="quote-preview" hidden>
+  <div class="wrap">
+    <p class="eyebrow">No-login preview</p>
+    <h2>Client quote summary (DEMO)</h2>
+    <p>This preview lists the inputs and totals currently on the calculator. It is a product demo, not a branded client deliverable.</p>
+    <article class="quote-sheet" aria-labelledby="quote-sheet-title">
+      <header class="quote-sheet-head">
+        <p class="eyebrow">ETONG HOUSE LLC · Illustrative planning demo</p>
+        <h3 id="quote-sheet-title">Modular landed-cost quote summary</h3>
+        <p class="note">Prepared from the figures entered on this page. Not an engineering, transport, or construction quote.</p>
+      </header>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Input</th><th scope="col">Amount</th></tr></thead>
+          <tbody>
+            <tr><td>Base Unit Price ($ per unit)</td><td id="q-base-price">$0</td></tr>
+            <tr><td>Quantity (units)</td><td id="q-quantity">1</td></tr>
+            <tr><td>Transport &amp; Freight ($ total)</td><td id="q-transport">$0</td></tr>
+            <tr><td>Crane &amp; Rigging ($ total)</td><td id="q-crane">$0</td></tr>
+            <tr><td>Foundation / Site Pad ($ total)</td><td id="q-foundation">$0</td></tr>
+            <tr><td>Utility Hookups ($ total)</td><td id="q-utilities">$0</td></tr>
+            <tr><td>Installation &amp; Commissioning ($ total)</td><td id="q-install">$0</td></tr>
+            <tr><td>Permits &amp; Other Site Costs ($ total)</td><td id="q-permits">$0</td></tr>
+            <tr><td>Contingency Reserve (%)</td><td id="q-contingency-pct">0%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th scope="col">Summary</th><th scope="col">Amount</th></tr></thead>
+          <tbody>
+            <tr><td>Base Units Subtotal</td><td id="q-base">$0</td></tr>
+            <tr><td>Site &amp; Logistics Subtotal</td><td id="q-site">$0</td></tr>
+            <tr><td>Subtotal Before Contingency</td><td id="q-subtotal">$0</td></tr>
+            <tr><td>Contingency Amount</td><td id="q-contingency">$0</td></tr>
+            <tr class="total"><td>Total Landed Budget</td><td id="q-total">$0</td></tr>
+            <tr class="total"><td>Per-Unit Landed Cost</td><td id="q-per-unit">$0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note calc-disclaimer">Illustrative planning demo based on your inputs. Not an engineering, transport, or construction quote.</p>
+    </article>
+
+    <div class="cta-band calc-cta" id="cta-after-quote">
+      <div>
+        <h2>Want this calculator on your own dealership website?</h2>
+        <p>We build branded web calculators and quote summaries around your exact models, supplier rates, and quoting rules. Custom Tier B web calculators start at $1,500 (50/50 Bank of America ACH/wire, pure digital delivery, no consulting calls).</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-amber" href="../../contact/?tier=B">Customize for Your Website (Tier B)</a>
+        <a class="btn btn-ghost-light" href="../../services/">Compare all packages</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>ETONG HOUSE LLC</h3>
+        <p>ETONG HOUSE LLC builds custom cost, quote and sales tools for modular building businesses.</p>
+        <p>ETONG HOUSE LLC · Austin, TX · <a href="mailto:info@etonghouse.com">info@etonghouse.com</a></p>
+      </div>
+      <div>
+        <h3>Pages</h3>
+        <ul>
+          <li><a href="../../">Home</a></li>
+          <li><a href="../../free-kit/">Free Excel Kit</a></li>
+          <li><a href="./">Calculator</a></li>
+          <li><a href="../../services/">B2B Services</a></li>
+          <li><a href="../../contact/">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal"><span>© 2026 ETONG HOUSE LLC</span><span>Budgeting and planning tools only. Not engineering, architectural, permitting, legal, tax or freight-brokerage advice.</span></div>
+  </div>
+</footer>
+<script>
+(function(){var b=document.querySelector('.menu-toggle'),n=document.getElementById('nav-links');if(!b||!n)return;function setOpen(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}b.addEventListener('click',function(){setOpen(!n.classList.contains('open'));});n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setOpen(false);});});document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});})();
+</script>
+<script>
+(function(){
+  var DEFAULTS={basePrice:51000,quantity:1,transport:10100,crane:5600,foundation:9900,utilities:21400,install:2400,permits:7900,contingency:15};
+  var PRESETS={
+    'vendor-a':{basePrice:51000,quantity:1,transport:10100,crane:5600,foundation:9900,utilities:21400,install:2400,permits:7900,contingency:0,label:'Loaded Vendor A illustrative preset. Total is before contingency.'},
+    'vendor-b':{basePrice:64000,quantity:1,transport:0,crane:0,foundation:9900,utilities:21400,install:2400,permits:8200,contingency:0,label:'Loaded Vendor B illustrative preset. Total is before contingency.'},
+    'glamping':{basePrice:51000,quantity:1,transport:10100,crane:5600,foundation:9900,utilities:21400,install:2400,permits:7900,contingency:15,label:'Loaded 30 ft glamping site preset, including 15% contingency.'}
+  };
+  var ids={
+    basePrice:'base-price',quantity:'quantity',transport:'transport',crane:'crane',
+    foundation:'foundation',utilities:'utilities',install:'install',permits:'permits',contingency:'contingency'
+  };
+  var moneyFields=['basePrice','transport','crane','foundation','utilities','install','permits'];
+  var form=document.getElementById('calc-form');
+  var range=document.getElementById('contingency-range');
+  var alertEl=document.getElementById('input-alert');
+  var presetStatus=document.getElementById('preset-status');
+  var previewBtn=document.getElementById('preview-quote');
+  var preview=document.getElementById('quote-preview');
+
+  function $(id){return document.getElementById(id);}
+  function setText(id,value){var el=$(id);if(el)el.textContent=value;}
+  function clamp(n,min,max){return Math.min(max,Math.max(min,n));}
+  function parseMoney(raw){
+    if(raw===''||raw==null)return {ok:false,value:0};
+    var n=Number(raw);
+    if(!isFinite(n)||n<0)return {ok:false,value:0};
+    return {ok:true,value:n};
+  }
+  function parseQty(raw){
+    var n=Number(raw);
+    if(!isFinite(n)||n<1)return {ok:false,value:1};
+    return {ok:true,value:Math.floor(n)};
+  }
+  function parsePct(raw){
+    if(raw===''||raw==null)return {ok:false,value:0};
+    var n=Number(raw);
+    if(!isFinite(n))return {ok:false,value:0};
+    return {ok:n>=0&&n<=25,value:clamp(n,0,25)};
+  }
+  function formatMoney(n){
+    var rounded=Math.round((n+Number.EPSILON)*100)/100;
+    var hasCents=Math.abs(rounded-Math.round(rounded))>0.001;
+    return rounded.toLocaleString('en-US',{style:'currency',currency:'USD',minimumFractionDigits:hasCents?2:0,maximumFractionDigits:2});
+  }
+  function formatPct(n){
+    var rounded=Math.round((n+Number.EPSILON)*10)/10;
+    return (Math.abs(rounded-Math.round(rounded))<0.001?String(Math.round(rounded)):rounded.toFixed(1))+'%';
+  }
+  function readInputs(sanitize){
+    var notes=[];
+    var values={};
+    moneyFields.forEach(function(key){
+      var parsed=parseMoney($(ids[key]).value);
+      values[key]=parsed.value;
+      if(sanitize&&!parsed.ok)$(ids[key]).value=String(parsed.value);
+      if(!parsed.ok)notes.push('Some money fields were empty or invalid and were treated as $0.');
+    });
+    var qty=parseQty($(ids.quantity).value);
+    values.quantity=qty.value;
+    if(!qty.ok){
+      if(sanitize)$(ids.quantity).value='1';
+      notes.push('Quantity must be a whole number of at least 1.');
+    }
+    var pct=parsePct($(ids.contingency).value);
+    values.contingency=pct.value;
+    if(sanitize&&!pct.ok)$(ids.contingency).value=String(pct.value);
+    if(!pct.ok)notes.push('Contingency was limited to 0%–25%.');
+    range.value=String(Math.round(values.contingency));
+    range.setAttribute('aria-valuenow',String(values.contingency));
+    alertEl.textContent=notes.filter(function(v,i,a){return a.indexOf(v)===i;}).join(' ');
+    return values;
+  }
+  function compute(v){
+    var base=v.basePrice*v.quantity;
+    var site=v.transport+v.crane+v.foundation+v.utilities+v.install+v.permits;
+    var subtotal=base+site;
+    var contingency=subtotal*(v.contingency/100);
+    var total=subtotal+contingency;
+    var perUnit=v.quantity>0?total/v.quantity:0;
+    return {base:base,site:site,subtotal:subtotal,contingency:contingency,total:total,perUnit:perUnit};
+  }
+  function setBar(total,base,site,cont){
+    var u=total>0?(base/total)*100:0;
+    var s=total>0?(site/total)*100:0;
+    var c=total>0?(cont/total)*100:0;
+    $('bar-units').style.width=u+'%';
+    $('bar-site').style.width=s+'%';
+    $('bar-cont').style.width=c+'%';
+    setText('pct-units',formatPct(u));
+    setText('pct-site',formatPct(s));
+    setText('pct-cont',formatPct(c));
+    $('stack-bar').setAttribute('aria-label','Cost split: units '+formatPct(u)+', site and logistics '+formatPct(s)+', contingency '+formatPct(c));
+  }
+  function fillQuote(v,r){
+    setText('q-base-price',formatMoney(v.basePrice));
+    setText('q-quantity',String(v.quantity));
+    setText('q-transport',formatMoney(v.transport));
+    setText('q-crane',formatMoney(v.crane));
+    setText('q-foundation',formatMoney(v.foundation));
+    setText('q-utilities',formatMoney(v.utilities));
+    setText('q-install',formatMoney(v.install));
+    setText('q-permits',formatMoney(v.permits));
+    setText('q-contingency-pct',formatPct(v.contingency));
+    setText('q-base',formatMoney(r.base));
+    setText('q-site',formatMoney(r.site));
+    setText('q-subtotal',formatMoney(r.subtotal));
+    setText('q-contingency',formatMoney(r.contingency));
+    setText('q-total',formatMoney(r.total));
+    setText('q-per-unit',formatMoney(r.perUnit));
+  }
+  function render(sanitize){
+    var v=readInputs(!!sanitize);
+    var r=compute(v);
+    setText('out-base',formatMoney(r.base));
+    setText('out-site',formatMoney(r.site));
+    setText('out-subtotal',formatMoney(r.subtotal));
+    setText('out-contingency',formatMoney(r.contingency));
+    setText('out-total',formatMoney(r.total));
+    setText('out-per-unit',formatMoney(r.perUnit));
+    setBar(r.total,r.base,r.site,r.contingency);
+    fillQuote(v,r);
+  }
+  function applyValues(values){
+    Object.keys(ids).forEach(function(key){$(ids[key]).value=String(values[key]);});
+    range.value=String(values.contingency);
+    render();
+  }
+  function setPreview(open){
+    preview.hidden=!open;
+    previewBtn.setAttribute('aria-expanded',open?'true':'false');
+    previewBtn.textContent=open?'Hide Quote Summary (DEMO)':'Preview Quote Summary (DEMO)';
+    if(open)preview.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+
+  form.addEventListener('input',function(){render(false);});
+  form.addEventListener('change',function(){render(true);});
+  range.addEventListener('input',function(){
+    $('contingency').value=range.value;
+    render(false);
+  });
+  document.querySelectorAll('[data-preset]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var preset=PRESETS[btn.getAttribute('data-preset')];
+      if(!preset)return;
+      applyValues(preset);
+      presetStatus.textContent=preset.label;
+    });
+  });
+  $('reset-calc').addEventListener('click',function(){
+    applyValues(DEFAULTS);
+    presetStatus.textContent='Reset to the default 30 ft glamping site example.';
+    setPreview(false);
+  });
+  previewBtn.addEventListener('click',function(){
+    setPreview(preview.hidden);
+  });
+  render(true);
+})();
+</script>
+</body>
+</html>
