@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">ETONG HOUSE LLC Option B</title>
+  <desc id="desc">Isometric architectural E inside a modular engineering frame.</desc>
+  <rect width="64" height="64" rx="14" fill="#0F172A"/>
+  <rect x="2" y="2" width="60" height="60" rx="12.5" fill="none" stroke="#F59E0B" stroke-width="3"/>
+  <!-- isometric modular cube -->
+  <path d="M32 8.8 53.2 19.8 32 30.8 10.8 19.8Z" fill="#FBBF24"/>
+  <path d="M10.8 19.8 32 30.8v23.4L10.8 43.2Z" fill="#D97706"/>
+  <path d="M32 30.8 53.2 19.8v23.4L32 54.2Z" fill="#F59E0B"/>
+  <!-- geometric E on the left isometric face -->
+  <path d="M16.4 24.6h14.8l-1.7 2.7H19.2v4.05h8.7l-1.65 2.6H19.2v4.15h11.05l-1.7 2.7H16.4Z" fill="#0F172A"/>
+  <path d="M16.4 24.6 18.15 22h14.8L31.2 24.6Z" fill="#FFFBEB"/>
+  <path d="M19.2 27.3 20.9 24.75h10.35L29.55 27.3Z" fill="#FFFBEB"/>
+  <path d="M19.2 34.0 20.85 31.45h7.55L26.8 34Z" fill="#FFFBEB"/>
+  <path d="M19.2 40.8 20.9 38.2h11.05L30.25 40.8Z" fill="#FFFBEB"/>
+</svg>
