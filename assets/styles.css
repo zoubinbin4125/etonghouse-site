@@ -219,6 +219,16 @@ pre.template{background:var(--navy);color:#E2E8F0;border-radius:10px;padding:16p
 .quote-sheet-head{position:relative;z-index:1}
 .quote-sheet table{position:relative;z-index:1}
 .quote-sheet .calc-disclaimer{position:relative;z-index:1}
+#quote-preview{scroll-margin-top:84px}
+
+@media (max-width:900px){
+ .calc-layout,.field-grid{grid-template-columns:1fr;gap:16px}
+}
+@media (max-width:760px){
+ .preset-row .btn{width:100%}
+ .quote-sheet{padding:18px 14px}
+ .quote-sheet::after{font-size:15px;letter-spacing:.03em;padding:8px 10px;max-width:92%;white-space:normal;text-align:center}
+}
 
 /* keyboard focus on light and dark surfaces */
 :focus-visible{outline:3px solid #FBBF24;outline-offset:3px}
