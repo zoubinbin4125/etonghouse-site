@@ -45,8 +45,8 @@
   <div class="wrap">
     <p class="eyebrow">Free planning tool · Modular &amp; prefab · No login</p>
     <h1>Modular home landed-cost calculator</h1>
-    <p class="lead">Add the unit price to freight, crane, foundation, hookups, installation and permits. See a planning budget with contingency, per-unit landed cost, and a client-style quote summary you can preview on this page.</p>
-    <p class="note" style="color:#94A3B8;margin-top:12px">Illustrative planning demo. Runs in your browser. No account, email wall, or server calculation.</p>
+    <p class="lead">Add the unit price to freight, crane, foundation, hookups, installation and permits. See a planning budget with contingency, per-unit landed cost, cost per sq ft, and a client-style quote summary you can preview on this page.</p>
+    <p class="note" style="color:#94A3B8;margin-top:12px">Illustrative planning demo. Runs in your browser. No account, email wall, or server calculation. Share a link to reopen the same scenario.</p>
   </div>
 </section>
 
@@ -75,6 +75,10 @@
           <label class="field">
             <span>Quantity (units)</span>
             <input id="quantity" name="quantity" type="number" inputmode="numeric" min="1" step="1" value="1">
+          </label>
+          <label class="field">
+            <span>Floor area (sq ft per unit)</span>
+            <input id="sqft" name="sqft" type="number" inputmode="decimal" min="1" step="1" value="320">
           </label>
           <label class="field">
             <span>Transport &amp; Freight ($ total)</span>
@@ -122,6 +126,7 @@
           <div><dt>Contingency Amount</dt><dd id="out-contingency">$0</dd></div>
           <div class="summary-total"><dt>Total Landed Budget</dt><dd id="out-total">$0</dd></div>
           <div class="summary-total"><dt>Per-Unit Landed Cost</dt><dd id="out-per-unit">$0</dd></div>
+          <div class="summary-total"><dt>Cost per sq ft</dt><dd id="out-per-sqft">$0</dd></div>
         </dl>
         <div class="stack-wrap">
           <p class="stack-label">Cost split</p>
@@ -139,7 +144,11 @@
         <p class="note calc-disclaimer">Illustrative planning demo based on your inputs. Not an engineering, transport, or construction quote.</p>
         <div class="actions">
           <button class="btn btn-amber" type="button" id="preview-quote" aria-expanded="false" aria-controls="quote-preview">Preview Quote Summary (DEMO)</button>
+          <button class="btn btn-outline" type="button" id="copy-share-link">Copy share link</button>
+          <button class="btn btn-outline" type="button" id="copy-results">Copy results summary</button>
         </div>
+        <p class="copy-status" id="copy-share-status" role="status" aria-live="polite"></p>
+        <p class="copy-status" id="copy-results-status" role="status" aria-live="polite"></p>
       </aside>
     </div>
 
@@ -153,6 +162,19 @@
         <a class="btn btn-ghost-light" href="../../services/">Compare all packages</a>
       </div>
     </div>
+
+    <aside class="related-links" aria-labelledby="related-heading">
+      <h2 id="related-heading">Related planning resources</h2>
+      <ul>
+        <li><a href="../../free-kit/">Free 3-tab Excel kit</a> — site cost budget, quote comparison, and 20 questions before deposit.</li>
+        <li>YouTube walkthroughs:
+          <a href="https://youtu.be/WzjGEjYGnwY" target="_blank" rel="noopener noreferrer">Why a $51,000 quote can cost more than a $64,000 one</a>,
+          <a href="https://youtu.be/eweMFFsJrVA" target="_blank" rel="noopener noreferrer">Hidden site costs: $51,000 unit to $124,545 project</a>,
+          <a href="https://youtu.be/_2wO2d_BUHo" target="_blank" rel="noopener noreferrer">20 questions before paying a modular home deposit</a>.
+        </li>
+        <li><a href="../../services/">Custom B2B quoting tools</a> for dealers, builders, and sales teams. Written inquiries: <a href="mailto:info@etonghouse.com">info@etonghouse.com</a>.</li>
+      </ul>
+    </aside>
   </div>
 </section>
 
@@ -173,6 +195,7 @@
           <tbody>
             <tr><td>Base Unit Price ($ per unit)</td><td id="q-base-price">$0</td></tr>
             <tr><td>Quantity (units)</td><td id="q-quantity">1</td></tr>
+            <tr><td>Floor area (sq ft per unit)</td><td id="q-sqft">320</td></tr>
             <tr><td>Transport &amp; Freight ($ total)</td><td id="q-transport">$0</td></tr>
             <tr><td>Crane &amp; Rigging ($ total)</td><td id="q-crane">$0</td></tr>
             <tr><td>Foundation / Site Pad ($ total)</td><td id="q-foundation">$0</td></tr>
@@ -193,6 +216,7 @@
             <tr><td>Contingency Amount</td><td id="q-contingency">$0</td></tr>
             <tr class="total"><td>Total Landed Budget</td><td id="q-total">$0</td></tr>
             <tr class="total"><td>Per-Unit Landed Cost</td><td id="q-per-unit">$0</td></tr>
+            <tr class="total"><td>Cost per sq ft</td><td id="q-per-sqft">$0</td></tr>
           </tbody>
         </table>
       </div>
@@ -239,16 +263,17 @@
 </script>
 <script>
 (function(){
-  var DEFAULTS={basePrice:51000,quantity:1,transport:10100,crane:5600,foundation:9900,utilities:21400,install:2400,permits:7900,contingency:15};
+  var DEFAULTS={basePrice:51000,quantity:1,sqft:320,transport:10100,crane:5600,foundation:9900,utilities:21400,install:2400,permits:7900,contingency:15};
   var PRESETS={
-    'vendor-a':{basePrice:51000,quantity:1,transport:10100,crane:5600,foundation:9900,utilities:21400,install:2400,permits:7900,contingency:0,label:'Loaded Vendor A illustrative preset. Total is before contingency.'},
-    'vendor-b':{basePrice:64000,quantity:1,transport:0,crane:0,foundation:9900,utilities:21400,install:2400,permits:8200,contingency:0,label:'Loaded Vendor B illustrative preset. Total is before contingency.'},
-    'glamping':{basePrice:51000,quantity:1,transport:10100,crane:5600,foundation:9900,utilities:21400,install:2400,permits:7900,contingency:15,label:'Loaded 30 ft glamping site preset, including 15% contingency.'}
+    'vendor-a':{basePrice:51000,quantity:1,sqft:320,transport:10100,crane:5600,foundation:9900,utilities:21400,install:2400,permits:7900,contingency:0,label:'Loaded Vendor A illustrative preset. Total is before contingency.'},
+    'vendor-b':{basePrice:64000,quantity:1,sqft:320,transport:0,crane:0,foundation:9900,utilities:21400,install:2400,permits:8200,contingency:0,label:'Loaded Vendor B illustrative preset. Total is before contingency.'},
+    'glamping':{basePrice:51000,quantity:1,sqft:320,transport:10100,crane:5600,foundation:9900,utilities:21400,install:2400,permits:7900,contingency:15,label:'Loaded 30 ft glamping site preset, including 15% contingency.'}
   };
   var ids={
-    basePrice:'base-price',quantity:'quantity',transport:'transport',crane:'crane',
+    basePrice:'base-price',quantity:'quantity',sqft:'sqft',transport:'transport',crane:'crane',
     foundation:'foundation',utilities:'utilities',install:'install',permits:'permits',contingency:'contingency'
   };
+  var PARAM_KEYS=['basePrice','quantity','sqft','transport','crane','foundation','utilities','install','permits','contingency'];
   var moneyFields=['basePrice','transport','crane','foundation','utilities','install','permits'];
   var form=document.getElementById('calc-form');
   var range=document.getElementById('contingency-range');
@@ -256,6 +281,11 @@
   var presetStatus=document.getElementById('preset-status');
   var previewBtn=document.getElementById('preview-quote');
   var preview=document.getElementById('quote-preview');
+  var copyShareBtn=document.getElementById('copy-share-link');
+  var copyResultsBtn=document.getElementById('copy-results');
+  var copyShareStatus=document.getElementById('copy-share-status');
+  var copyResultsStatus=document.getElementById('copy-results-status');
+  var copyTimers={share:null,results:null};
 
   function $(id){return document.getElementById(id);}
   function setText(id,value){var el=$(id);if(el)el.textContent=value;}
@@ -270,6 +300,11 @@
     var n=Number(raw);
     if(!isFinite(n)||n<1)return {ok:false,value:1};
     return {ok:true,value:Math.floor(n)};
+  }
+  function parseSqft(raw){
+    var n=Number(raw);
+    if(!isFinite(n)||n<1)return {ok:false,value:DEFAULTS.sqft};
+    return {ok:true,value:n};
   }
   function parsePct(raw){
     if(raw===''||raw==null)return {ok:false,value:0};
@@ -286,6 +321,10 @@
     var rounded=Math.round((n+Number.EPSILON)*10)/10;
     return (Math.abs(rounded-Math.round(rounded))<0.001?String(Math.round(rounded)):rounded.toFixed(1))+'%';
   }
+  function formatParam(n){
+    var rounded=Math.round((n+Number.EPSILON)*100)/100;
+    return String(rounded);
+  }
   function readInputs(sanitize){
     var notes=[];
     var values={};
@@ -300,6 +339,12 @@
     if(!qty.ok){
       if(sanitize)$(ids.quantity).value='1';
       notes.push('Quantity must be a whole number of at least 1.');
+    }
+    var area=parseSqft($(ids.sqft).value);
+    values.sqft=area.value;
+    if(!area.ok){
+      if(sanitize)$(ids.sqft).value=String(area.value);
+      notes.push('Floor area must be at least 1 sq ft. The 320 sq ft example was restored.');
     }
     var pct=parsePct($(ids.contingency).value);
     values.contingency=pct.value;
@@ -317,7 +362,9 @@
     var contingency=subtotal*(v.contingency/100);
     var total=subtotal+contingency;
     var perUnit=v.quantity>0?total/v.quantity:0;
-    return {base:base,site:site,subtotal:subtotal,contingency:contingency,total:total,perUnit:perUnit};
+    var totalSqft=v.sqft*v.quantity;
+    var perSqft=totalSqft>0?total/totalSqft:0;
+    return {base:base,site:site,subtotal:subtotal,contingency:contingency,total:total,perUnit:perUnit,perSqft:perSqft};
   }
   function setBar(total,base,site,cont){
     var u=total>0?(base/total)*100:0;
@@ -334,6 +381,7 @@
   function fillQuote(v,r){
     setText('q-base-price',formatMoney(v.basePrice));
     setText('q-quantity',String(v.quantity));
+    setText('q-sqft',String(v.sqft));
     setText('q-transport',formatMoney(v.transport));
     setText('q-crane',formatMoney(v.crane));
     setText('q-foundation',formatMoney(v.foundation));
@@ -347,8 +395,54 @@
     setText('q-contingency',formatMoney(r.contingency));
     setText('q-total',formatMoney(r.total));
     setText('q-per-unit',formatMoney(r.perUnit));
+    setText('q-per-sqft',formatMoney(r.perSqft));
   }
-  function render(sanitize){
+  function buildShareUrl(values){
+    var url=new URL(window.location.href);
+    url.hash='';
+    PARAM_KEYS.forEach(function(key){url.searchParams.set(key,formatParam(values[key]));});
+    return url.toString();
+  }
+  function syncUrl(values){
+    if(!window.history||!history.replaceState)return;
+    var next=buildShareUrl(values);
+    if(next!==window.location.href)history.replaceState(null,'',next);
+  }
+  function parseUrlParam(key,raw){
+    if(raw==null||raw==='')return {ok:false,value:DEFAULTS[key]};
+    if(key==='quantity'){
+      var qty=parseQty(raw);
+      return qty.ok?qty:{ok:false,value:DEFAULTS.quantity};
+    }
+    if(key==='sqft'){
+      var area=parseSqft(raw);
+      return area.ok?area:{ok:false,value:DEFAULTS.sqft};
+    }
+    if(key==='contingency'){
+      var pct=parsePct(raw);
+      return isFinite(Number(raw))?{ok:pct.ok,value:pct.value}:{ok:false,value:DEFAULTS.contingency};
+    }
+    var money=parseMoney(raw);
+    return money.ok?money:{ok:false,value:DEFAULTS[key]};
+  }
+  function readUrlValues(){
+    var params=new URLSearchParams(window.location.search);
+    var values={};
+    var usedUrl=false;
+    var notes=[];
+    PARAM_KEYS.forEach(function(key){
+      if(!params.has(key)){
+        values[key]=DEFAULTS[key];
+        return;
+      }
+      usedUrl=true;
+      var parsed=parseUrlParam(key,params.get(key));
+      values[key]=parsed.value;
+      if(!parsed.ok)notes.push('Some shared-link values were missing or invalid and were replaced with safe defaults.');
+    });
+    return {values:values,usedUrl:usedUrl,notes:notes};
+  }
+  function render(sanitize,updateUrl){
     var v=readInputs(!!sanitize);
     var r=compute(v);
     setText('out-base',formatMoney(r.base));
@@ -357,19 +451,71 @@
     setText('out-contingency',formatMoney(r.contingency));
     setText('out-total',formatMoney(r.total));
     setText('out-per-unit',formatMoney(r.perUnit));
+    setText('out-per-sqft',formatMoney(r.perSqft));
     setBar(r.total,r.base,r.site,r.contingency);
     fillQuote(v,r);
+    if(updateUrl!==false)syncUrl(v);
+    return {values:v,result:r};
   }
-  function applyValues(values){
+  function applyValues(values,updateUrl){
     Object.keys(ids).forEach(function(key){$(ids[key]).value=String(values[key]);});
     range.value=String(values.contingency);
-    render();
+    render(true,updateUrl);
   }
   function setPreview(open){
     preview.hidden=!open;
     previewBtn.setAttribute('aria-expanded',open?'true':'false');
     previewBtn.textContent=open?'Hide Quote Summary (DEMO)':'Preview Quote Summary (DEMO)';
     if(open)preview.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function copyText(text,onOk,onFail){
+    function fallback(){
+      var a=document.createElement('textarea');
+      a.value=text;
+      a.setAttribute('readonly','');
+      a.style.position='fixed';
+      a.style.left='-9999px';
+      document.body.appendChild(a);
+      a.select();
+      var ok=false;
+      try{ok=document.execCommand('copy')===true;}catch(e){ok=false;}
+      document.body.removeChild(a);
+      if(ok){onOk();}else{onFail();}
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(onOk,fallback);
+    }else{
+      fallback();
+    }
+  }
+  function flashStatus(kind,el,message){
+    el.textContent=message;
+    if(copyTimers[kind])clearTimeout(copyTimers[kind]);
+    copyTimers[kind]=setTimeout(function(){el.textContent='';},2500);
+  }
+  function resultsSummary(values,result){
+    var url=buildShareUrl(values);
+    return [
+      'ETONG HOUSE LLC — Modular home landed-cost calculator',
+      'Illustrative example — not a quote',
+      '',
+      '7 landed-cost buckets',
+      '1. Factory unit: '+formatMoney(result.base),
+      '2. Transport & freight: '+formatMoney(values.transport),
+      '3. Crane & rigging: '+formatMoney(values.crane),
+      '4. Foundation / site pad: '+formatMoney(values.foundation),
+      '5. Utility hookups: '+formatMoney(values.utilities),
+      '6. Installation & commissioning: '+formatMoney(values.install),
+      '7. Permits & other site costs: '+formatMoney(values.permits),
+      '',
+      'Subtotal: '+formatMoney(result.subtotal),
+      'Contingency ('+formatPct(values.contingency)+'): '+formatMoney(result.contingency),
+      'Total landed cost: '+formatMoney(result.total),
+      'Cost per sq ft: '+formatMoney(result.perSqft),
+      '',
+      'Calculator: '+url,
+      'Illustrative example — not a quote'
+    ].join('\n');
   }
 
   form.addEventListener('input',function(){render(false);});
@@ -394,7 +540,28 @@
   previewBtn.addEventListener('click',function(){
     setPreview(preview.hidden);
   });
-  render(true);
+  copyShareBtn.addEventListener('click',function(){
+    var state=render(true);
+    copyText(buildShareUrl(state.values),function(){
+      flashStatus('share',copyShareStatus,'Link copied');
+    },function(){
+      copyShareStatus.textContent='Copy failed. Select the address bar and copy the link manually.';
+    });
+  });
+  copyResultsBtn.addEventListener('click',function(){
+    var state=render(true);
+    copyText(resultsSummary(state.values,state.result),function(){
+      flashStatus('results',copyResultsStatus,'Results copied');
+    },function(){
+      copyResultsStatus.textContent='Copy failed. Select the results and copy them manually.';
+    });
+  });
+
+  var fromUrl=readUrlValues();
+  applyValues(fromUrl.values,true);
+  if(fromUrl.usedUrl){
+    presetStatus.textContent=fromUrl.notes.length?fromUrl.notes[0]:'Loaded the shared calculator scenario from this link.';
+  }
 })();
 </script>
 </body>
