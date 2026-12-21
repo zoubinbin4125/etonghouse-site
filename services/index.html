@@ -57,7 +57,7 @@
 
 <section class="section">
   <div class="wrap">
-    <div class="callout warn dealer-callout">
+    <div class="callout-value dealer-callout">
       <p class="eyebrow">For modular &amp; prefab dealers, builders, and sales teams</p>
       <h2>Replace the manual quote spreadsheet before the sales call</h2>
       <p>A branded landed-cost calculator or workbook replaces the sheet each salesperson rebuilds by hand. Buyers see freight, crane, foundation, and hookup costs up front, so unqualified inquiries drop off before a sales call.</p>
@@ -74,13 +74,21 @@
   <div class="wrap">
     <p class="eyebrow">Fixed-scope packages · starting prices in USD</p>
     <h2>Three packages, quoted before we start</h2>
+    <p class="note">Preview images use the fictional sample client Ridgeway Modular Co. Illustrative example — not a quote.</p>
     <div class="grid-3">
       <div class="card tier" id="tier-a">
+        <div class="card-preview visual-frame">
+          <button class="preview-trigger" type="button" data-zoom="../assets/img/tier-a-workbook.webp" data-alt="Ridgeway Modular Co. sample branded workbook with blue input cells, locked formulas, and three tabs" data-caption="Tier A sample deliverable for Ridgeway Modular Co. Illustrative example — not a quote." data-cta-href="../contact/?tier=A" data-cta-label="Request Tier A ($650+)">
+            <img src="../assets/img/tier-a-workbook.webp" width="1200" height="750" alt="Ridgeway Modular Co. branded landed-cost workbook preview with editable blue cells and locked totals" loading="lazy" decoding="async">
+            <span class="inspect-chip">Click to inspect ↗</span>
+          </button>
+        </div>
         <p class="tier-letter">Tier A</p>
         <h3>Branded Landed-Cost &amp; Quote Comparison Workbook</h3>
         <p>We tailor the three-tab workbook to your brand, models, cost items and rates. Includes a short usage guide.</p>
         <p class="good-fit"><strong>Good fit if…</strong> your sales team still rebuilds landed-cost quotes in a blank spreadsheet and needs one branded workbook they can send this week.</p>
         <p class="price">$650 <small>starting price, USD</small></p>
+        <p class="deliverables">Deliverables: Branded .xlsx + Usage Guide</p>
         <ul class="meta"><li>~5 business days</li><li>1 revision round</li></ul>
         <div class="tier-actions">
           <a class="btn btn-amber" href="../contact/?tier=A">Request this package</a>
@@ -88,22 +96,36 @@
       </div>
       <div class="card tier featured" id="tier-b">
         <span class="badge">Adds web calculator</span>
+        <div class="card-preview visual-frame">
+          <button class="preview-trigger" type="button" data-zoom="../assets/img/tier-b-calculator-pack.webp" data-alt="Ridgeway Modular Co. sample embedded calculator beside a buyer site-prep checklist PDF" data-caption="Tier B sample deliverable for Ridgeway Modular Co. Illustrative example — not a quote." data-cta-href="../contact/?tier=B" data-cta-label="Request Tier B ($1,500+)">
+            <img src="../assets/img/tier-b-calculator-pack.webp" width="1200" height="750" alt="Ridgeway Modular Co. embedded budget calculator and buyer checklist PDF preview" loading="lazy" decoding="async">
+            <span class="inspect-chip">Click to inspect ↗</span>
+          </button>
+        </div>
         <p class="tier-letter">Tier B</p>
         <h3>Embeddable Interactive Budget Calculator + Buyer Prep Pack</h3>
         <p>Tier A plus a web calculator for your existing site or a standalone page, with no backend required. Includes a buyer PDF checklist for model selection and site prep.</p>
         <p class="good-fit"><strong>Good fit if…</strong> buyers ask for a ballpark on your website and you want freight, crane, foundation, and hookup costs visible before a sales call.</p>
         <p class="price">$1,500 <small>starting price, USD</small></p>
+        <p class="deliverables">Deliverables: Branded workbook + embeddable calculator + buyer PDF</p>
         <ul class="meta"><li>~10 business days</li><li>2 revision rounds</li></ul>
         <div class="tier-actions">
           <a class="btn btn-amber" href="../contact/?tier=B">Request this package</a>
         </div>
       </div>
       <div class="card tier" id="tier-c">
+        <div class="card-preview visual-frame">
+          <button class="preview-trigger" type="button" data-zoom="../assets/img/tier-c-sales-toolkit.webp" data-alt="Ridgeway Modular Co. sample multi-model toolkit with estimate sheet and team training screencast" data-caption="Tier C sample deliverable for Ridgeway Modular Co. Illustrative example — not a quote." data-cta-href="../contact/?tier=C" data-cta-label="Request Tier C ($2,800+)">
+            <img src="../assets/img/tier-c-sales-toolkit.webp" width="1200" height="750" alt="Ridgeway Modular Co. multi-model sales toolkit with estimate sheet and training screencast preview" loading="lazy" decoding="async">
+            <span class="inspect-chip">Click to inspect ↗</span>
+          </button>
+        </div>
         <p class="tier-letter">Tier C</p>
         <h3>Multi-Model Digital Sales Toolkit</h3>
         <p>Tier B plus the ability to switch models and configurations, a template for drafting standard estimates from inquiries, and a short training screencast for your team.</p>
         <p class="good-fit"><strong>Good fit if…</strong> you sell several models or configurations and need reps to switch packages, draft standard estimates, and train from one toolkit.</p>
         <p class="price">$2,800 <small>starting price, USD</small></p>
+        <p class="deliverables">Deliverables: Multi-model toolkit + estimate template + training screencast</p>
         <ul class="meta"><li>~15 business days</li><li>2 revision rounds</li></ul>
         <div class="tier-actions">
           <a class="btn btn-amber" href="../contact/?tier=C">Request this package</a>
@@ -200,8 +222,17 @@
     <div class="legal"><span>© 2026 ETONG HOUSE LLC</span><span>Budgeting and planning tools only. Not engineering, architectural, permitting, legal, tax or freight-brokerage advice.</span></div>
   </div>
 </footer>
+<dialog id="img-lightbox" class="lightbox" aria-labelledby="lightbox-caption">
+  <button class="lightbox-close" type="button" aria-label="Close preview">×</button>
+  <img alt="">
+  <p id="lightbox-caption" class="lightbox-caption"></p>
+  <div class="actions"><a class="btn btn-amber lightbox-cta" hidden></a></div>
+</dialog>
 <script>
 (function(){var b=document.querySelector('.menu-toggle'),n=document.getElementById('nav-links');if(!b||!n)return;function setOpen(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}b.addEventListener('click',function(){setOpen(!n.classList.contains('open'));});n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setOpen(false);});});document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});})();
+</script>
+<script>
+(function(){var d=document.getElementById('img-lightbox');if(!d||typeof d.showModal!=='function')return;var img=d.querySelector('img'),cap=document.getElementById('lightbox-caption'),cta=d.querySelector('.lightbox-cta'),closeBtn=d.querySelector('.lightbox-close');document.querySelectorAll('[data-zoom]').forEach(function(el){el.addEventListener('click',function(){img.src=el.getAttribute('data-zoom');img.alt=el.getAttribute('data-alt')||'';cap.textContent=el.getAttribute('data-caption')||'';var href=el.getAttribute('data-cta-href'),label=el.getAttribute('data-cta-label');if(href&&label){cta.hidden=false;cta.href=href;cta.textContent=label;}else{cta.hidden=true;}d.showModal();});});closeBtn.addEventListener('click',function(){d.close();});d.addEventListener('click',function(e){if(e.target===d)d.close();});})();
 </script>
 </body>
 </html>

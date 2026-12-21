@@ -56,9 +56,9 @@
     <h2>Start from a sample, then edit every line</h2>
     <p>These figures match the free workbook’s illustrative 30 ft space-capsule examples. Vendor A and Vendor B totals are before contingency. The glamping site total includes a 15% reserve.</p>
     <div class="preset-row" role="group" aria-label="Illustrative presets">
-      <button class="btn btn-outline" type="button" data-preset="vendor-a">Vendor A ($51,000 base → $108,300 ex-contingency)</button>
-      <button class="btn btn-outline" type="button" data-preset="vendor-b">Vendor B ($64,000 base → $105,900 ex-contingency)</button>
-      <button class="btn btn-outline" type="button" data-preset="glamping">30 ft Glamping Site ($124,545 w/ 15% contingency)</button>
+      <button class="btn btn-outline" type="button" data-preset="vendor-a" aria-pressed="false">Vendor A ($51,000 base → $108,300 ex-contingency)</button>
+      <button class="btn btn-outline" type="button" data-preset="vendor-b" aria-pressed="false">Vendor B ($64,000 base → $105,900 ex-contingency)</button>
+      <button class="btn btn-outline is-active" type="button" data-preset="glamping" aria-pressed="true">30 ft Glamping Site ($124,545 w/ 15% contingency)</button>
       <button class="btn btn-outline" type="button" id="reset-calc">Reset</button>
     </div>
     <p class="note" id="preset-status" role="status" aria-live="polite"></p>
@@ -67,10 +67,11 @@
       <form class="card calc-form" id="calc-form" novalidate>
         <h3>Your planning inputs</h3>
         <p class="note">Enter dollars as totals except the unit price, which is per unit. Empty or invalid values are treated as zero after you leave the field.</p>
+        <p class="field-group-label">01 · Unit &amp; Scale</p>
         <div class="field-grid">
           <label class="field">
             <span>Base Unit Price ($ per unit)</span>
-            <input id="base-price" name="basePrice" type="number" inputmode="decimal" min="0" step="0.01" value="51000">
+            <span class="input-prefix"><span>$</span><input id="base-price" name="basePrice" type="number" inputmode="decimal" min="0" step="0.01" value="51000"></span>
           </label>
           <label class="field">
             <span>Quantity (units)</span>
@@ -80,29 +81,32 @@
             <span>Floor area (sq ft per unit)</span>
             <input id="sqft" name="sqft" type="number" inputmode="decimal" min="1" step="1" value="320">
           </label>
+        </div>
+        <p class="field-group-label">02 · 6 Site &amp; Logistics Buckets</p>
+        <div class="field-grid">
           <label class="field">
             <span>Transport &amp; Freight ($ total)</span>
-            <input id="transport" name="transport" type="number" inputmode="decimal" min="0" step="0.01" value="10100">
+            <span class="input-prefix"><span>$</span><input id="transport" name="transport" type="number" inputmode="decimal" min="0" step="0.01" value="10100"></span>
           </label>
           <label class="field">
             <span>Crane &amp; Rigging ($ total)</span>
-            <input id="crane" name="crane" type="number" inputmode="decimal" min="0" step="0.01" value="5600">
+            <span class="input-prefix"><span>$</span><input id="crane" name="crane" type="number" inputmode="decimal" min="0" step="0.01" value="5600"></span>
           </label>
           <label class="field">
             <span>Foundation / Site Pad ($ total)</span>
-            <input id="foundation" name="foundation" type="number" inputmode="decimal" min="0" step="0.01" value="9900">
+            <span class="input-prefix"><span>$</span><input id="foundation" name="foundation" type="number" inputmode="decimal" min="0" step="0.01" value="9900"></span>
           </label>
           <label class="field">
             <span>Utility Hookups ($ total)</span>
-            <input id="utilities" name="utilities" type="number" inputmode="decimal" min="0" step="0.01" value="21400">
+            <span class="input-prefix"><span>$</span><input id="utilities" name="utilities" type="number" inputmode="decimal" min="0" step="0.01" value="21400"></span>
           </label>
           <label class="field">
             <span>Installation &amp; Commissioning ($ total)</span>
-            <input id="install" name="install" type="number" inputmode="decimal" min="0" step="0.01" value="2400">
+            <span class="input-prefix"><span>$</span><input id="install" name="install" type="number" inputmode="decimal" min="0" step="0.01" value="2400"></span>
           </label>
           <label class="field">
             <span>Permits &amp; Other Site Costs ($ total)</span>
-            <input id="permits" name="permits" type="number" inputmode="decimal" min="0" step="0.01" value="7900">
+            <span class="input-prefix"><span>$</span><input id="permits" name="permits" type="number" inputmode="decimal" min="0" step="0.01" value="7900"></span>
           </label>
         </div>
         <div class="field contingency-field">
@@ -141,7 +145,7 @@
             <li><span class="swatch cont"></span>Contingency <strong id="pct-cont">0%</strong></li>
           </ul>
         </div>
-        <p class="note calc-disclaimer">Illustrative planning demo based on your inputs. Not an engineering, transport, or construction quote.</p>
+        <p class="note calc-disclaimer">Illustrative example — not a quote. Planning demo based on your inputs. Not an engineering, transport, or construction quote.</p>
         <div class="actions">
           <button class="btn btn-amber" type="button" id="preview-quote" aria-expanded="false" aria-controls="quote-preview">Preview Quote Summary (DEMO)</button>
           <button class="btn btn-outline" type="button" id="copy-share-link">Copy share link</button>
@@ -164,14 +168,45 @@
     </div>
 
     <aside class="related-links" aria-labelledby="related-heading">
-      <h2 id="related-heading">Related planning resources</h2>
+      <p class="eyebrow">Logic Walkthroughs · YouTube</p>
+      <h2 id="related-heading">See the landed-cost logic behind this calculator</h2>
+      <div class="grid-3">
+        <article class="card walk-card">
+          <a class="walk-link" href="https://youtu.be/WzjGEjYGnwY" target="_blank" rel="noopener noreferrer">
+            <img src="../../assets/img/walkthrough-01.webp" width="960" height="540" alt="Engineering cover comparing a $51,000 quote with a $64,000 quote" loading="lazy" decoding="async">
+            <span class="walk-kicker">QUOTE AUDIT</span>
+            <span class="walk-play" aria-hidden="true"></span>
+          </a>
+          <div class="walk-body">
+            <h3>Why a $51,000 quote can cost more than a $64,000 one</h3>
+            <p>Same 2-vendor audit structure used in Tier A custom workbooks.</p>
+          </div>
+        </article>
+        <article class="card walk-card">
+          <a class="walk-link" href="https://youtu.be/eweMFFsJrVA" target="_blank" rel="noopener noreferrer">
+            <img src="../../assets/img/walkthrough-02.webp" width="960" height="540" alt="Engineering cover showing a $51,000 unit becoming a $124,545 landed project" loading="lazy" decoding="async">
+            <span class="walk-kicker">SITE COSTS</span>
+            <span class="walk-play" aria-hidden="true"></span>
+          </a>
+          <div class="walk-body">
+            <h3>Hidden site costs: $51,000 unit to $124,545 project</h3>
+            <p>Same 7 landed-cost buckets used in this calculator and Tier B tools.</p>
+          </div>
+        </article>
+        <article class="card walk-card">
+          <a class="walk-link" href="https://youtu.be/_2wO2d_BUHo" target="_blank" rel="noopener noreferrer">
+            <img src="../../assets/img/walkthrough-03.webp" width="960" height="540" alt="Engineering cover for 20 deposit checks before paying a modular home deposit" loading="lazy" decoding="async">
+            <span class="walk-kicker">DEPOSIT CHECKS</span>
+            <span class="walk-play" aria-hidden="true"></span>
+          </a>
+          <div class="walk-body">
+            <h3>20 questions before paying a modular home deposit</h3>
+            <p>Same deposit-question list used in buyer checklists.</p>
+          </div>
+        </article>
+      </div>
       <ul>
         <li><a href="../../free-kit/">Free 3-tab Excel kit</a> — site cost budget, quote comparison, and 20 questions before deposit.</li>
-        <li>YouTube walkthroughs:
-          <a href="https://youtu.be/WzjGEjYGnwY" target="_blank" rel="noopener noreferrer">Why a $51,000 quote can cost more than a $64,000 one</a>,
-          <a href="https://youtu.be/eweMFFsJrVA" target="_blank" rel="noopener noreferrer">Hidden site costs: $51,000 unit to $124,545 project</a>,
-          <a href="https://youtu.be/_2wO2d_BUHo" target="_blank" rel="noopener noreferrer">20 questions before paying a modular home deposit</a>.
-        </li>
         <li><a href="../../services/">Custom B2B quoting tools</a> for dealers, builders, and sales teams. Written inquiries: <a href="mailto:info@etonghouse.com">info@etonghouse.com</a>.</li>
       </ul>
     </aside>
@@ -185,9 +220,16 @@
     <p>This preview lists the inputs and totals currently on the calculator. It is a product demo, not a branded client deliverable.</p>
     <article class="quote-sheet" aria-labelledby="quote-sheet-title">
       <header class="quote-sheet-head">
+        <div class="quote-brand">
+          <div class="logo-slot">[ YOUR DEALER LOGO ]</div>
+          <div class="quote-meta">
+            <div>DOCUMENT: LANDED-COST ESTIMATE (DEMO)</div>
+            <div>SCOPE: 7 COST BUCKETS</div>
+          </div>
+        </div>
         <p class="eyebrow">ETONG HOUSE LLC · Illustrative planning demo</p>
         <h3 id="quote-sheet-title">Modular landed-cost quote summary</h3>
-        <p class="note">Prepared from the figures entered on this page. Not an engineering, transport, or construction quote.</p>
+        <p class="note">Prepared from the figures entered on this page. Illustrative example — not a quote.</p>
       </header>
       <div class="table-scroll">
         <table>
@@ -220,7 +262,7 @@
           </tbody>
         </table>
       </div>
-      <p class="note calc-disclaimer">Illustrative planning demo based on your inputs. Not an engineering, transport, or construction quote.</p>
+      <p class="note calc-disclaimer">Illustrative example — not a quote. Planning demo based on your inputs. Not an engineering, transport, or construction quote.</p>
     </article>
 
     <div class="cta-band calc-cta" id="cta-after-quote">
@@ -462,6 +504,13 @@
     range.value=String(values.contingency);
     render(true,updateUrl);
   }
+  function setActivePreset(name){
+    document.querySelectorAll('[data-preset]').forEach(function(btn){
+      var on=btn.getAttribute('data-preset')===name;
+      btn.classList.toggle('is-active',on);
+      btn.setAttribute('aria-pressed',on?'true':'false');
+    });
+  }
   function setPreview(open){
     preview.hidden=!open;
     previewBtn.setAttribute('aria-expanded',open?'true':'false');
@@ -518,7 +567,7 @@
     ].join('\n');
   }
 
-  form.addEventListener('input',function(){render(false);});
+  form.addEventListener('input',function(){setActivePreset(null);render(false);});
   form.addEventListener('change',function(){render(true);});
   range.addEventListener('input',function(){
     $('contingency').value=range.value;
@@ -529,11 +578,13 @@
       var preset=PRESETS[btn.getAttribute('data-preset')];
       if(!preset)return;
       applyValues(preset);
+      setActivePreset(btn.getAttribute('data-preset'));
       presetStatus.textContent=preset.label;
     });
   });
   $('reset-calc').addEventListener('click',function(){
     applyValues(DEFAULTS);
+    setActivePreset('glamping');
     presetStatus.textContent='Reset to the default 30 ft glamping site example.';
     setPreview(false);
   });
