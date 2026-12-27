@@ -28,6 +28,15 @@ The explicitly requested URL `https://www.youtube.com/@stephaniesu-etong` return
 - External checks: video URLs/verified channel and several social/store links respond 200. CGTrader product pages respond 202 (challenge), Patreon individual product pages 403, LinkedIn 999; Threads redirects to login. These are accessibility limits, not verified full product-page reads.
 - Full deployment result, commit IDs, asset hashes and Chinese copy check version belong in `ETONG-Patreon-7Day-Validation-20261227/10-ETONG官网升级结果.md` and its evidence folder.
 
+## Production verification — 2026-12-27 (北京时间)
+
+- Release commit `5876fc11a8c4012e428216aabd6e53b951aac634`; content tree exactly matches local audit commit `24da7f462aacc35a1f09f27b7b78ce360da4c9a5`.
+- GitHub Pages build and deployment run `52082117503` completed successfully.
+- Public `https://www.etonghouse.com/` returns HTTP 200. Fourteen headless production browser checks passed, including responsive layouts, image loading, menus, previews, calculator updates and contact template copying.
+- All 28 checked online files match the local published content byte-for-byte: homepage, retained substantive pages, CNAME, CSS/JS and all 18 WebP assets.
+- Desktop/mobile production screenshots are in the validation project's `evidence_website/online-*.png`.
+- Seven local tracked files temporarily matched the old baseline after switching/pulling. They were backed up, verified against the original commit and restored from the published commit; no distinct user edits were overwritten. Cause not established.
+
 ## Next
 
-Confirm the intended YouTube handle. Verify the deployment on the public domain after the Pages build completes. Keep physical-unit supply, digital research packs and custom tools as separate offers.
+Confirm the intended YouTube handle. Keep physical-unit supply, digital research packs and custom tools as separate offers. Repeat production checks after future changes.
