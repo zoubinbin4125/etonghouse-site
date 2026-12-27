@@ -18,7 +18,7 @@ Both video pages (`CvDZx1BLfS0`, `b4ETDKn2I4o`) return:
 - `ownerProfileUrl`: `http://www.youtube.com/@JustStephanieSu1226`
 - `channelId` / `externalChannelId`: `UCLPUinsUgctbIFRNtOKpJPQ`
 
-The explicitly requested URL `https://www.youtube.com/@stephaniesu-etong` returned HTTP 404 on 2026-12-27. It is retained as instructed, alongside a functioning verified channel-ID link: `https://www.youtube.com/channel/UCLPUinsUgctbIFRNtOKpJPQ`. Do not describe the two handles as verified equivalents. Follow up with the owner before replacing their specified URL.
+On 2026-12-27 the owner confirmed replacing the previously supplied YouTube handle, which returned HTTP 404, with the verified channel `https://www.youtube.com/@JustStephanieSu1226`. The temporary channel-ID backup link was removed so the site has one YouTube channel entry.
 
 ## Verification and deployment
 
